@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "MenuItem": {
+      "title": "Menu Item",
+      "description": "A food or drink item available on the menu.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the item" },
+        "category": { "type": "string", "description": "Category (e.g., Burgers, Chicken, Sides)" },
+        "price": { "type": "number", "description": "Price in USD" },
+        "imageUrl": { "type": "string", "description": "URL to the item image" },
+        "calories": { "type": "number", "description": "Calorie count" },
+        "description": { "type": "string", "description": "Item description" }
+      },
+      "required": ["name", "category", "price", "imageUrl"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer order.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "ID of the user who placed the order" },
+        "items": { 
+          "type": "array", 
+          "items": {
+            "type": "object",
+            "properties": {
+              "menuItemId": { "type": "string" },
+              "quantity": { "type": "number" },
+              "customizations": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "totalAmount": { "type": "number", "description": "Total order amount" },
+        "status": { "type": "string", "enum": ["pending", "preparing", "ready", "delivered"], "description": "Order status" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "items", "totalAmount", "status", "createdAt"]
+    },
+    "User": {
+      "title": "User Profile",
+      "description": "Customer profile and loyalty info.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "loyaltyPoints": { "type": "number" },
+        "role": { "type": "string", "enum": ["customer", "admin"] }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "A special deal or offer.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "startDate": { "type": "string", "format": "date-time" },
+        "endDate": { "type": "string", "format": "date-time" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["title", "description", "active"]
+    }
+  },
+  "firestore": {
+    "menu_items/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Collection of all menu items."
+    },
+    "orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Collection of customer orders."
+    },
+    "users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Collection of user profiles."
+    },
+    "promotions/{promoId}": {
+      "schema": { "$ref": "#/entities/Promotion" },
+      "description": "Collection of active promotions."
+    }
+  }
+}
